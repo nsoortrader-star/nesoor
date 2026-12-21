@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نسور التداول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@600;700&family=Cairo:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--deep:#081227;--navy:#1d3a78;--red:#b8392f;--cream:#f1e8d6;--gold:#dcac4a}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--deep)}
+body{margin:0;min-height:100vh;color:var(--cream);font:16px/1.55 Cairo,Tahoma,sans-serif;overflow-x:clip;display:flex;flex-direction:column}
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+.glow{position:fixed;width:70vmax;height:70vmax;border-radius:50%;filter:blur(60px);opacity:.35;z-index:0;pointer-events:none}
+.g1{background:radial-gradient(circle,#2a55b0,transparent 60%);top:-20vmax;right:-25vmax;animation:drift 18s ease-in-out infinite alternate}
+.g2{background:radial-gradient(circle,#8e2a24,transparent 60%);bottom:-30vmax;left:-25vmax;animation:drift 22s ease-in-out infinite alternate-reverse}
+body>*:not(#fx):not(.glow){position:relative;z-index:1}
+
+.hero{height:300px;display:flex;align-items:flex-end;overflow:hidden;padding:0 16px 14px;flex:none}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;animation:zoom 24s ease-in-out infinite alternate}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,18,39,0) 0%,rgba(8,18,39,0) 40%,rgba(8,18,39,.75) 80%,var(--deep) 100%)}
+.hero .in{position:relative;z-index:2;display:flex;align-items:center;gap:12px;width:100%;max-width:520px;margin:0 auto}
+.logo{flex:none;width:112px;display:block;filter:drop-shadow(0 12px 26px rgba(0,0,0,.5));animation:float 6s ease-in-out infinite,rise .9s cubic-bezier(.2,.8,.2,1) both}
+h1{margin:0;font-family:"El Messiri",Cairo,serif;font-size:28px;font-weight:700;line-height:1.15;color:var(--gold);text-shadow:0 2px 14px rgba(0,0,0,.7)}
+.hero p{margin:4px 0 0;font-size:16px;font-weight:700;line-height:1.4;text-shadow:0 2px 10px rgba(0,0,0,.8)}
+.hero .t{animation:rise .9s .2s cubic-bezier(.2,.8,.2,1) both}
+.hero p b{color:var(--gold)}
+
+.links{width:100%;max-width:520px;margin:0 auto;padding:18px 18px 26px;display:grid;gap:14px}
+a.btn{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;min-height:76px;padding:12px 18px;border-radius:18px;text-decoration:none;color:var(--cream);background:rgba(20,41,90,.38);border:1.5px solid rgba(220,172,74,.55);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);transition:transform .18s,background .18s;animation:slide .7s cubic-bezier(.2,.8,.2,1) both}
+a.btn:nth-of-type(1){animation-delay:.35s}a.btn:nth-of-type(2){animation-delay:.5s}a.btn:nth-of-type(3){animation-delay:.65s}
+a.btn:hover,a.btn:focus-visible{transform:translateY(-3px);background:rgba(20,41,90,.55)}
+a.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+a.btn::before{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 30%,rgba(220,172,74,.22) 50%,transparent 70%);transform:translateX(120%);animation:sheen 4.5s 1.2s ease-in-out infinite}
+a.btn:nth-of-type(2)::before{animation-delay:2.7s}a.btn:nth-of-type(3)::before{animation-delay:4.2s}
+.ic{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(220,172,74,.7)}
+.ic svg{width:25px;height:25px}
+.tx{flex:1;font-weight:800;font-size:21px;line-height:1.25}
+.tx small{display:block;font-weight:500;font-size:14px;opacity:.82;margin-top:2px;overflow-wrap:anywhere}
+.ar{flex:none;width:24px;height:24px;color:var(--gold)}
+
+.tick{overflow:hidden;white-space:nowrap;border-block:1px solid rgba(220,172,74,.45);background:rgba(184,57,47,.35);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);flex:none}
+.track{display:inline-flex;gap:34px;padding:10px 0;animation:marq 26s linear infinite}
+.track span{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:15px}
+.track svg{width:14px;height:22px}
+footer{margin-top:auto;text-align:center;padding:18px 18px 24px;font-size:13px;opacity:.75}
+footer b{display:block;font-size:15px;opacity:1;margin-bottom:2px}
+
+@keyframes zoom{to{transform:scale(1.12)}}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes rise{from{opacity:0;transform:translateY(30px)}}
+@keyframes slide{from{opacity:0;transform:translateX(-40px)}}
+@keyframes marq{to{transform:translateX(50%)}}
+@keyframes sheen{0%,60%{transform:translateX(120%)}100%{transform:translateX(-120%)}}
+@keyframes drift{to{transform:translate(-12vmax,10vmax) scale(1.15)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
+</style>
+</head>
+<body>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div class="glow g1" aria-hidden="true"></div>
+<div class="glow g2" aria-hidden="true"></div>
+
+<header class="hero">
+ <video src="sky.mp4" poster="sky.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
+ <div class="in">
+  <img class="logo" src="logo.webp" alt="لوجو نسور التداول">
+  <div class="t"><h1>نسور التداول</h1><p>تعليم أساسيات التداول <b>من الصفر للاحتراف</b></p></div>
+ </div>
+</header>
+
+<nav class="links">
+ <a class="btn" href="https://t.me/nesoor_1"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#dcac4a" stroke-width="1.8" stroke-linejoin="round"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.1-.2 1.4l4.8 1.5 1.8 5.6c.2.7.6.8 1.1.4l2.6-2.2 5 3.7c.9.5 1.5.2 1.7-.8l3.1-15.2c.3-1.3-.5-1.9-1.2-1.6z"/><path d="m7.4 13.6 10.5-6.8-7.7 7.6-.6 4.4"/></svg></span><span class="tx">القناة العامة<small>شروحات وتحليلات يومية على تليجرام</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+ <a class="btn" href="https://t.me/EaglesTradingSupportBot"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#dcac4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></span><span class="tx">التسجيل<small>سجّل من بوت نسور التداول</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+ <a class="btn" href="https://t.me/Eagles_Support_Service"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#dcac4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18v-6a9 9 0 0 1 18 0v6"/><path d="M21 19a2 2 0 0 1-2 2h-1v-6h3zM3 19a2 2 0 0 0 2 2h1v-6H3z"/></svg></span><span class="tx">الدعم الفني<small>@Eagles_Support_Service</small></span><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6"/></svg></a>
+</nav>
+
+<div class="tick" aria-hidden="true"><div class="track" id="track"></div></div>
+<footer><b>نسور التداول</b>فيديو النسر من Pexels.</footer>
+
+<script>
+{
+ const words=['الشموع اليابانية','تحليل فني','الترند','الدعم والمقاومة','إدارة رأس المال','إدارة المخاطر'];
+ const candle=up=>`<svg viewBox="0 0 14 22"><path d="M7 0v22" stroke="#f1e8d6" stroke-width="1.5"/><rect x="3" y="${up?6:5}" width="8" height="${up?9:11}" fill="${up?'#dcac4a':'#f1e8d6'}"/></svg>`;
+ const one=words.map((w,i)=>`<span>${candle(i%2==0)}${w}</span>`).join('');
+ document.getElementById('track').innerHTML=one+one+one+one;
+
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(still)for(const v of document.querySelectorAll('video')){v.removeAttribute('autoplay');v.pause()}
+
+ const cv=document.getElementById('fx'),ctx=cv.getContext('2d');
+ const W=26,GAP=8,STEP=W+GAP;
+ let w=0,h=0,dpr=1,cs=[],off=0,last=0,price=0;
+ const next=()=>{const o=price,d=(Math.random()-.46)*22,c=o+d,hi=Math.max(o,c)+Math.random()*10,lo=Math.min(o,c)-Math.random()*10;price=c;return{o,c,hi,lo}};
+ const fit=()=>{dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;cv.width=w*dpr;cv.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const n=Math.ceil(w/STEP)+3;while(cs.length<n)cs.push(next())};
+ const draw=()=>{
+  ctx.clearRect(0,0,w,h);
+  const gs=44,go=off%gs;
+  ctx.strokeStyle='rgba(143,184,255,.07)';ctx.lineWidth=1;ctx.beginPath();
+  for(let x=-go;x<w;x+=gs){ctx.moveTo(x,0);ctx.lineTo(x,h)}
+  for(let y=0;y<h;y+=gs){ctx.moveTo(0,y);ctx.lineTo(w,y)}
+  ctx.stroke();
+  let mn=Infinity,mx=-Infinity;for(const k of cs){mn=Math.min(mn,k.lo);mx=Math.max(mx,k.hi)}
+  const top=h*.38,bot=h*.92,sy=v=>bot-(v-mn)/(mx-mn||1)*(bot-top);
+  const pts=[];
+  cs.forEach((k,i)=>{
+   const x=i*STEP-off+W/2,up=k.c>=k.o,col=up?'rgba(220,172,74,.55)':'rgba(184,57,47,.55)';
+   ctx.strokeStyle=col;ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x,sy(k.hi));ctx.lineTo(x,sy(k.lo));ctx.stroke();
+   const y1=sy(Math.max(k.o,k.c)),y2=sy(Math.min(k.o,k.c));ctx.fillRect(x-W/2,y1,W,Math.max(2,y2-y1));
+   pts.push([x,sy((k.o+k.c)/2)]);
+  });
+  ctx.strokeStyle='rgba(241,232,214,.6)';ctx.lineWidth=2;ctx.shadowColor='#dcac4a';ctx.shadowBlur=12;ctx.beginPath();
+  pts.forEach(([x,y],i)=>{if(i<2)return;const a=(pts[i][1]+pts[i-1][1]+pts[i-2][1])/3;i==2?ctx.moveTo(x,a):ctx.lineTo(x,a)});
+  ctx.stroke();ctx.shadowBlur=0;
+ };
+ const loop=t=>{const dt=Math.min(50,t-(last||t));last=t;off+=dt*.03;while(off>=STEP){off-=STEP;cs.shift();cs.push(next())}draw();requestAnimationFrame(loop)};
+ const ro=new ResizeObserver(()=>{fit();draw()});ro.observe(document.documentElement);
+ fit();draw();if(!still)requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
