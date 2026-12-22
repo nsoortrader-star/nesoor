@@ -72,6 +72,19 @@ h3{font-size:25px;font-weight:900;margin-bottom:18px;text-wrap:balance}
 .cd{animation:cd 1.8s ease-in-out infinite;animation-delay:calc(var(--d)*-.5s)}
 .ar{animation:ar 1.3s ease-in-out infinite}.kn{animation:kn 1.5s ease-in-out infinite}
 .cta svg{animation:fly 1.9s ease-in-out infinite}
+.join{display:flex;align-items:center;gap:12px;text-align:right;margin:0 0 18px;padding:14px 16px;border-radius:20px;border:1px solid #d9a03a;background:linear-gradient(100deg,#0a1f3c,#0f3d68)}
+.join .ic{position:relative;flex:none;width:68px;height:68px}
+.join .ic svg{width:68px;height:68px;padding:13px;border-radius:50%;border:2px solid #d9a03a;background:#0a1f3c;overflow:visible}
+.join.hit .ic svg{animation:hit .3s}
+.join .tx{flex:1}.join .tx b{display:block;font-size:30px;font-weight:900;line-height:1.2;color:#f6c453;font-variant-numeric:tabular-nums}
+.join .tx>span{font-weight:800;font-size:15px}.join .en{text-align:right;font-size:12px}
+.join .pop{flex:none;height:38px;line-height:38px;padding:0 15px;border-radius:99px;background:var(--g);color:#04150c;font-weight:900;font-size:16px;white-space:nowrap}
+.join .pop.go{animation:join .42s cubic-bezier(.2,1.4,.4,1)}
+.join.end .pop{animation:pin2 1.8s ease-in-out infinite}
+@media (max-width:350px){.join{padding:12px 10px;gap:9px}.join .ic,.join .ic svg{width:54px;height:54px}.join .ic svg{padding:10px}.join .tx b{font-size:25px}.join .pop{padding:0 11px;font-size:14px}}
+@keyframes join{from{transform:translateY(22px) scale(.7);opacity:0}}
+@keyframes hit{50%{transform:scale(1.1)}}
+@keyframes pin2{50%{transform:scale(1.07)}}
 .soc{margin-top:34px}.soc p{font-weight:800;font-size:16px;margin-bottom:12px}
 .soc nav{display:flex;justify-content:center;gap:12px}
 .soc a{display:grid;justify-items:center;gap:5px;width:70px;font-size:12px;font-weight:600;color:var(--mut)}
@@ -142,6 +155,9 @@ h2 em{font-style:normal;color:var(--g)}
   <div><b>يوميًا</b><small>تحليلات<span class="en" lang="en" dir="ltr">Daily analysis</span></small></div>
   <div><b>مجاني</b><small>الانضمام<span class="en" lang="en" dir="ltr">Free to join</span></small></div>
  </div>
+ <div class="join up" style="--i:6" id="join" data-n="3022"><div class="ic"><svg viewBox="0 0 40 40" fill="none" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="13" r="7" stroke="#48c4ff"/><path d="M3 35c0-8 5-12 13-12s13 4 13 12" stroke="#48c4ff"/><path class="pl" d="M33 10v12m-6-6h12" stroke="#f6c453"/></svg></div>
+  <div class="tx"><b><bdi dir="ltr" id="jn">3,022</bdi></b><span>عضو انضموا<span class="en" lang="en" dir="ltr">Members joined</span></span></div>
+  <span class="pop" id="jp">إنت الجاي؟</span></div>
  <div class="up" style="--i:6"><a class="cta" href="https://t.me/elhoot2222"><svg aria-hidden="true"><use href="#tg"/></svg><span><b>انضم الآن مجانًا</b><span class="en" lang="en" dir="ltr">Join now for free</span></span></a></div>
  <ul class="ok up" style="--i:7">
   <li><svg aria-hidden="true"><use href="#ck"/></svg><span>لا تحتاج تسجيل<span class="en" lang="en" dir="ltr">No sign-up needed</span></span></li>
@@ -188,6 +204,14 @@ h2 em{font-style:normal;color:var(--g)}
    var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.12});
    d.querySelectorAll('.rv').forEach(function(x){o.observe(x)})}
  }
+ // Counts from 3,000 up to the real member total (data-n), then stops. Update data-n from t.me/elhoot2222.
+ var J=d.getElementById('join'),jn=d.getElementById('jn'),jp=d.getElementById('jp'),T=+J.dataset.n,k=0;
+ function step(){if(3000+k>=T){J.classList.add('end');jp.classList.remove('go');jp.textContent='إنت الجاي؟';return}
+  k++;jn.textContent=(3000+k).toLocaleString('en-US');jp.innerHTML='<bdi dir="ltr">+'+k+'</bdi> انضم';
+  J.classList.remove('hit');jp.classList.remove('go');void J.offsetWidth;J.classList.add('hit');jp.classList.add('go');setTimeout(step,k<4?750:380)}
+ if(!still&&'IntersectionObserver' in window&&T>3000){jn.textContent='3,000';jp.textContent='انضم';
+  var jo=new IntersectionObserver(function(e){if(e[0].isIntersecting){jo.disconnect();setTimeout(step,700)}},{threshold:.6});jo.observe(J)}
+ else J.classList.add('end');
  var c=d.getElementById('bg'),g=c.getContext('2d'),W,H,K=[],S=34,off=0,last=0;
  function candles(){K=[];var y=.5;for(var i=0;i<Math.ceil(W/S)+3;i++)K.push(next())}
  var price=.5;function next(){var o=price,q=o+(Math.random()-.5)*.16+(.5-o)*.12;price=q;return{o:o,c:q,h:Math.max(o,q)+Math.random()*.05,l:Math.min(o,q)-Math.random()*.05}}
