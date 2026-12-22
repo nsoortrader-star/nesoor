@@ -63,7 +63,15 @@ a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 h3{font-size:25px;font-weight:900;margin-bottom:18px;text-wrap:balance}
 .cards{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:34px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:20px 12px 18px;font-weight:800;font-size:17px;line-height:1.5}
-.card svg{display:block;width:54px;height:54px;margin:0 auto 10px}
+.card svg{overflow:visible;display:block;width:84px;height:84px;padding:14px;margin:0 auto 12px;border-radius:50%;border:2px solid #d9a03a;
+ background:radial-gradient(circle at 50% 30%,#14568a,#0a1f3c 75%);box-shadow:0 0 18px rgba(72,196,255,.28);animation:fl 3.4s ease-in-out infinite;animation-delay:calc(var(--i)*-1.1s)}
+.dr{stroke-dasharray:1;animation:dr 3s ease-in-out infinite}
+.pin{animation:pin 1.5s ease-in-out infinite}.wv{animation:pin 1.2s ease-in-out infinite}
+.hh,.mh{transform-box:view-box;transform-origin:25px 29px;animation:rot 24s linear infinite}.mh{animation-duration:4s}
+.pl,.cd{transform-box:fill-box;transform-origin:center;animation:pop 1.6s ease-in-out infinite}
+.cd{animation:cd 1.8s ease-in-out infinite;animation-delay:calc(var(--d)*-.5s)}
+.ar{animation:ar 1.3s ease-in-out infinite}.kn{animation:kn 1.5s ease-in-out infinite}
+.cta svg{animation:fly 1.9s ease-in-out infinite}
 .risk{margin-top:26px;font-size:13px;color:#93a0b8;font-weight:500}
 
 .bar{position:fixed;inset:auto 0 0;z-index:9;background:#080e1c;border-top:1px solid var(--ln);padding:11px 16px calc(11px + env(safe-area-inset-bottom))}
@@ -91,6 +99,15 @@ h2 em{font-style:normal;color:var(--g)}
 .js .rv{opacity:0;transform:translateY(28px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*.1s)}
 .js .rv.on{opacity:1;transform:none}
 @keyframes up{from{opacity:0;transform:translateY(28px)}}
+@keyframes dr{0%{stroke-dashoffset:1}45%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes pin{50%{opacity:.25}}
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes pop{50%{transform:scale(.65)}}
+@keyframes cd{0%,100%{transform:translateY(3px)}50%{transform:translateY(-4px)}}
+@keyframes ar{0%,100%{transform:translateY(3px)}50%{transform:translateY(-3px)}}
+@keyframes kn{0%,70%,100%{transform:none}80%{transform:translateY(3px)}}
+@keyframes fl{50%{transform:translateY(-5px)}}
+@keyframes fly{50%{transform:translate(4px,-4px) rotate(-6deg)}}
 @keyframes blink{50%{opacity:.25}}
 @keyframes glow{50%{box-shadow:0 0 46px rgba(0,230,118,.9),inset 0 0 34px rgba(0,230,118,.45)}}
 @keyframes ripple{from{transform:scale(.93);opacity:.9}to{transform:scale(1.16);opacity:0}}
@@ -114,7 +131,7 @@ h2 em{font-style:normal;color:var(--g)}
  <h1 class="up" style="--i:1">الحوت<span>ELHOUT</span></h1>
  <p class="free up" style="--i:2">مجاني <bdi dir="ltr">100%</bdi> – بدون أي رسوم<span class="en" lang="en" dir="ltr">100% free – no fees</span></p>
  <h2 class="up" style="--i:3">تحليلات وإشارات مجانية <em>للتداول</em> والفوركس<span class="en" lang="en" dir="ltr">Free analysis and signals for trading and forex</span></h2>
- <div class="ai up" style="--i:4"><svg viewBox="0 0 36 36" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="20" height="20" rx="5" stroke="#fff"/><path d="M13 3v5m10-5v5M13 28v5m10-5v5M3 13h5m-5 10h5m20-10h5m-5 10h5" stroke="#fff"/><path d="m12 21 4-5 3 3 5-6" stroke="#00e676"/></svg><span>تحليل وتوقيت بالذكاء الاصطناعي<span class="en" lang="en" dir="ltr">AI-powered analysis and timing</span></span></div>
+ <div class="ai up" style="--i:4"><svg viewBox="0 0 36 36" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="20" height="20" rx="5" stroke="#48c4ff"/><path class="pin" d="M13 3v5m10-5v5M13 28v5m10-5v5M3 13h5m-5 10h5m20-10h5m-5 10h5" stroke="#48c4ff"/><path pathLength="1" class="dr" d="m12 21 4-5 3 3 5-6" stroke="#f6c453"/></svg><span>تحليل وتوقيت بالذكاء الاصطناعي<span class="en" lang="en" dir="ltr">AI-powered analysis and timing</span></span></div>
  <p class="sub up" style="--i:4">مناسب للمبتدئين والمحترفين • مجتمع عربي نشط • انضم في 10 ثوانٍ<span class="en" lang="en" dir="ltr">For beginners and pros • Active Arab community • Join in 10 seconds</span></p>
  <div class="nums up" style="--i:5">
   <div><b><bdi dir="ltr" id="n">+3K</bdi></b><small>عضو<span class="en" lang="en" dir="ltr">Members</span></small></div>
@@ -131,20 +148,20 @@ h2 em{font-style:normal;color:var(--g)}
  <section class="in">
   <h3 class="rv">التداول اتغيّر<span class="en" lang="en" dir="ltr">Trading has changed</span></h3>
   <div class="tn">
-   <div class="rv"><svg viewBox="0 0 84 60" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 56h76" stroke="#4a5876"/><path d="m6 14 12 14 9-9 11 22 9-15 11 21 10-8 10 10" stroke="#ff4757"/></svg><div><strong>زمان • <bdi lang="en">Before</bdi></strong><p>التداول كان صعب ولوحدك<span class="en" lang="en" dir="ltr">Trading was hard, and you did it alone</span></p></div></div>
-   <div class="now rv"><svg viewBox="0 0 84 60" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 56h76" stroke="#4a5876"/><rect x="24" y="8" width="36" height="36" rx="9" stroke="#fff"/><path d="M34 2v6m16-6v6M34 44v6m16-6v6M18 18h6m-6 16h6m36-16h6m-6 16h6" stroke="#fff"/><path d="m32 31 7-8 5 5 8-10" stroke="#00e676"/></svg><div><strong>دلوقتي • <bdi lang="en">Now</bdi></strong><p>بقى أسهل لما تنضم لينا<span class="en" lang="en" dir="ltr">It gets easier when you join us</span></p></div></div>
+   <div class="rv"><svg viewBox="0 0 84 60" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 56h76" stroke="#4a5876"/><path pathLength="1" class="dr" d="m6 14 12 14 9-9 11 22 9-15 11 21 10-8 10 10" stroke="#ff4757"/></svg><div><strong>زمان • <bdi lang="en">Before</bdi></strong><p>التداول كان صعب ولوحدك<span class="en" lang="en" dir="ltr">Trading was hard, and you did it alone</span></p></div></div>
+   <div class="now rv"><svg viewBox="0 0 84 60" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 56h76" stroke="#4a5876"/><rect x="24" y="8" width="36" height="36" rx="9" stroke="#48c4ff"/><path class="pin" d="M34 2v6m16-6v6M34 44v6m16-6v6M18 18h6m-6 16h6m36-16h6m-6 16h6" stroke="#48c4ff"/><path pathLength="1" class="dr" d="m32 31 7-8 5 5 8-10" stroke="#f6c453"/></svg><div><strong>دلوقتي • <bdi lang="en">Now</bdi></strong><p>بقى أسهل لما تنضم لينا<span class="en" lang="en" dir="ltr">It gets easier when you join us</span></p></div></div>
   </div>
  </section>
 
  <section class="in">
   <h3 class="rv">إيه اللي هتلاقيه جوه القناة؟<span class="en" lang="en" dir="ltr">What's inside the channel?</span></h3>
   <div class="cards">
-   <div class="card rv" style="--i:0"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="13" width="28" height="28" rx="7" stroke="#fff"/><path d="M20 6v7m14-7v7M20 41v7m14-7v7M6 20h7M6 34h7m28-14h7m-7 14h7" stroke="#fff"/><path d="m19 32 6-7 4 4 7-8" stroke="#00e676"/></svg>تحليل بالـAI<span class="en" lang="en" dir="ltr">AI analysis</span></div>
-   <div class="card rv" style="--i:1"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="25" cy="29" r="19" stroke="#fff"/><path d="M25 18v11l8 5" stroke="#00e676"/><path d="M45 3v12m-6-6h12" stroke="#00e676"/></svg>توقيت الصفقة بالـAI<span class="en" lang="en" dir="ltr">AI trade timing</span></div>
-   <div class="card rv" style="--i:0"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 48c-9-6-15-12-15-21a15 15 0 0 1 30 0c0 9-6 15-15 21Z" stroke="#fff"/><path d="M27 34V20m-6 6 6-6 6 6" stroke="#00e676"/><path d="M5 17c1-4 3-7 6-9m38 9c-1-4-3-7-6-9" stroke="#00e676"/></svg>إشارات يومية<span class="en" lang="en" dir="ltr">Daily signals</span></div>
-   <div class="card rv" style="--i:1"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22v24M27 14v26M42 6v24" stroke="#fff"/><path d="M8 28h8v11H8zM23 20h8v13h-8zM38 11h8v12h-8z" fill="#111b30" stroke="#00e676"/><path d="M5 50h44" stroke="#fff" stroke-dasharray="1 7"/></svg>تحليل الشارت خطوة بخطوة<span class="en" lang="en" dir="ltr">Step-by-step chart analysis</span></div>
-   <div class="card rv" style="--i:0"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 14C21 9 14 8 6 9v33c8-1 15 0 21 5 6-5 13-6 21-5V9c-8-1-15 0-21 5Zm0 0v33" stroke="#fff"/><path d="m33 30 4-6 3 3 3-7M12 20l8 2M12 28l8 2" stroke="#00e676"/></svg>دروس للمبتدئين<span class="en" lang="en" dir="ltr">Lessons for beginners</span></div>
-   <div class="card rv" style="--i:1"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="27" cy="29" r="19" stroke="#fff"/><path d="M27 10V4m-5 0h10" stroke="#fff"/><path d="M14 31h6l4-9 6 15 4-8h6" stroke="#00e676"/></svg>متابعة الصفقات لحظة بلحظة<span class="en" lang="en" dir="ltr">Live trade follow-up</span></div>
+   <div class="card rv" style="--i:0"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="13" y="13" width="28" height="28" rx="7" stroke="#48c4ff"/><path class="pin" d="M20 6v7m14-7v7M20 41v7m14-7v7M6 20h7M6 34h7m28-14h7m-7 14h7" stroke="#48c4ff"/><path pathLength="1" class="dr" d="m19 32 6-7 4 4 7-8" stroke="#f6c453"/></svg>تحليل بالـAI<span class="en" lang="en" dir="ltr">AI analysis</span></div>
+   <div class="card rv" style="--i:1"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="25" cy="29" r="19" stroke="#48c4ff"/><path class="hh" d="M25 29l7 4" stroke="#f6c453"/><path class="mh" d="M25 29V17" stroke="#f6c453"/><path class="pl" d="M45 3v12m-6-6h12" stroke="#f6c453"/></svg>توقيت الصفقة بالـAI<span class="en" lang="en" dir="ltr">AI trade timing</span></div>
+   <div class="card rv" style="--i:0"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 48c-9-6-15-12-15-21a15 15 0 0 1 30 0c0 9-6 15-15 21Z" stroke="#48c4ff"/><path class="ar" d="M27 34V20m-6 6 6-6 6 6" stroke="#f6c453"/><path class="wv" d="M5 17c1-4 3-7 6-9m38 9c-1-4-3-7-6-9" stroke="#f6c453"/></svg>إشارات يومية<span class="en" lang="en" dir="ltr">Daily signals</span></div>
+   <div class="card rv" style="--i:1"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g class="cd" style="--d:0"><path d="M12 22v24" stroke="#48c4ff"/><path d="M8 28h8v11H8z" fill="#0d2f50" stroke="#f6c453"/></g><g class="cd" style="--d:1"><path d="M27 14v26" stroke="#48c4ff"/><path d="M23 20h8v13h-8z" fill="#0d2f50" stroke="#f6c453"/></g><g class="cd" style="--d:2"><path d="M42 6v24" stroke="#48c4ff"/><path d="M38 11h8v12h-8z" fill="#0d2f50" stroke="#f6c453"/></g><path d="M5 50h44" stroke="#48c4ff" stroke-dasharray="1 7"/></svg>تحليل الشارت خطوة بخطوة<span class="en" lang="en" dir="ltr">Step-by-step chart analysis</span></div>
+   <div class="card rv" style="--i:0"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M27 14C21 9 14 8 6 9v33c8-1 15 0 21 5 6-5 13-6 21-5V9c-8-1-15 0-21 5Zm0 0v33" stroke="#48c4ff"/><path pathLength="1" class="dr" d="m33 30 4-6 3 3 3-7" stroke="#f6c453"/><path class="wv" d="M12 20l8 2M12 28l8 2" stroke="#f6c453"/></svg>دروس للمبتدئين<span class="en" lang="en" dir="ltr">Lessons for beginners</span></div>
+   <div class="card rv" style="--i:1"><svg viewBox="0 0 54 54" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="27" cy="29" r="19" stroke="#48c4ff"/><path class="kn" d="M27 10V4m-5 0h10" stroke="#48c4ff"/><path pathLength="1" class="dr" d="M14 31h6l4-9 6 15 4-8h6" stroke="#f6c453"/></svg>متابعة الصفقات لحظة بلحظة<span class="en" lang="en" dir="ltr">Live trade follow-up</span></div>
   </div>
   <div class="rv"><a class="cta" href="https://t.me/elhoot2222"><svg aria-hidden="true"><use href="#tg"/></svg><span><b>انضم الآن مجانًا</b><span class="en" lang="en" dir="ltr">Join now for free</span></span></a></div>
   <p class="risk">التداول فيه مخاطرة عالية، وممكن تخسر رأس مالك.<span class="en" lang="en" dir="ltr">Trading is high risk. You could lose your capital.</span></p>
