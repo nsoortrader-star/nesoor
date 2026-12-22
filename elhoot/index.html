@@ -80,11 +80,10 @@ h3{font-size:25px;font-weight:900;margin-bottom:18px;text-wrap:balance}
 .join .tx>span{font-weight:800;font-size:15px}.join .en{text-align:right;font-size:12px}
 .join .pop{flex:none;height:38px;line-height:38px;padding:0 15px;border-radius:99px;background:var(--g);color:#04150c;font-weight:900;font-size:16px;white-space:nowrap}
 .join .pop.go{animation:join .42s cubic-bezier(.2,1.4,.4,1)}
-.join.end .pop{animation:pin2 1.8s ease-in-out infinite}
+.join .pop[hidden]{display:none}
 @media (max-width:350px){.join{padding:12px 10px;gap:9px}.join .ic,.join .ic svg{width:54px;height:54px}.join .ic svg{padding:10px}.join .tx b{font-size:25px}.join .pop{padding:0 11px;font-size:14px}}
 @keyframes join{from{transform:translateY(22px) scale(.7);opacity:0}}
 @keyframes hit{50%{transform:scale(1.1)}}
-@keyframes pin2{50%{transform:scale(1.07)}}
 .soc{margin-top:34px}.soc p{font-weight:800;font-size:16px;margin-bottom:12px}
 .soc nav{display:flex;justify-content:center;gap:12px}
 .soc a{display:grid;justify-items:center;gap:5px;width:70px;font-size:12px;font-weight:600;color:var(--mut)}
@@ -157,7 +156,7 @@ h2 em{font-style:normal;color:var(--g)}
  </div>
  <div class="join up" style="--i:6" id="join" data-n="3022"><div class="ic"><svg viewBox="0 0 40 40" fill="none" stroke-width="2.600" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="16" cy="13" r="7" stroke="#48c4ff"/><path d="M3 35c0-8 5-12 13-12s13 4 13 12" stroke="#48c4ff"/><path class="pl" d="M33 10v12m-6-6h12" stroke="#f6c453"/></svg></div>
   <div class="tx"><b><bdi dir="ltr" id="jn">3,022</bdi></b><span>عضو انضموا<span class="en" lang="en" dir="ltr">Members joined</span></span></div>
-  <span class="pop" id="jp">إنت الجاي؟</span></div>
+  <span class="pop" id="jp" role="status" hidden></span></div>
  <div class="up" style="--i:6"><a class="cta" href="https://t.me/elhoot2222"><svg aria-hidden="true"><use href="#tg"/></svg><span><b>انضم الآن مجانًا</b><span class="en" lang="en" dir="ltr">Join now for free</span></span></a></div>
  <ul class="ok up" style="--i:7">
   <li><svg aria-hidden="true"><use href="#ck"/></svg><span>لا تحتاج تسجيل<span class="en" lang="en" dir="ltr">No sign-up needed</span></span></li>
@@ -204,14 +203,14 @@ h2 em{font-style:normal;color:var(--g)}
    var o=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('on');o.unobserve(x.target)}})},{threshold:.12});
    d.querySelectorAll('.rv').forEach(function(x){o.observe(x)})}
  }
- // Counts from 3,000 up to the real member total (data-n), then stops. Update data-n from t.me/elhoot2222.
- var J=d.getElementById('join'),jn=d.getElementById('jn'),jp=d.getElementById('jp'),T=+J.dataset.n,k=0;
- function step(){if(3000+k>=T){J.classList.add('end');jp.classList.remove('go');jp.textContent='إنت الجاي؟';return}
-  k++;jn.textContent=(3000+k).toLocaleString('en-US');jp.innerHTML='<bdi dir="ltr">+'+k+'</bdi> انضم';
-  J.classList.remove('hit');jp.classList.remove('go');void J.offsetWidth;J.classList.add('hit');jp.classList.add('go');setTimeout(step,k<4?750:380)}
- if(!still&&'IntersectionObserver' in window&&T>3000){jn.textContent='3,000';jp.textContent='انضم';
-  var jo=new IntersectionObserver(function(e){if(e[0].isIntersecting){jo.disconnect();setTimeout(step,700)}},{threshold:.6});jo.observe(J)}
- else J.classList.add('end');
+ // Real count only: asks /api/members every 30s and shows "+N" when members really joined. Without the API, data-n stays.
+ var J=d.getElementById('join'),jn=d.getElementById('jn'),jp=d.getElementById('jp'),now=+J.dataset.n,first=true;
+ function members(){if(d.hidden)return;fetch('api/members').then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(x){
+   var v=x.count,add=v-now;if(!(v>0))return;
+   if(!first&&add>0){jp.innerHTML='<bdi dir="ltr">+'+add+'</bdi> انضم';jp.hidden=false;J.classList.remove('hit');jp.classList.remove('go');void J.offsetWidth;J.classList.add('hit');jp.classList.add('go');
+    clearTimeout(members.t);members.t=setTimeout(function(){jp.hidden=true},8000)}
+   first=false;now=v;jn.textContent=v.toLocaleString('en-US')}).catch(function(){})}
+ if(location.protocol!=='file:'){members();setInterval(members,30000)}
  var c=d.getElementById('bg'),g=c.getContext('2d'),W,H,K=[],S=34,off=0,last=0;
  function candles(){K=[];var y=.5;for(var i=0;i<Math.ceil(W/S)+3;i++)K.push(next())}
  var price=.5;function next(){var o=price,q=o+(Math.random()-.5)*.16+(.5-o)*.12;price=q;return{o:o,c:q,h:Math.max(o,q)+Math.random()*.05,l:Math.min(o,q)-Math.random()*.05}}
